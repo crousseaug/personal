@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #10140f;
+  --panel: #181e17;
+  --line: #2c362b;
+  --text: #f3f0e6;
+  --muted: #b7b3a6;
+  --up: #8fdb8a;
+  --down: #f0a08a;
+  --accent: #e4c27a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, #243024 0, transparent 32rem),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+button, input { font: inherit; }
+
+.shell {
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 64px;
+}
+
+.topbar, .hero, .panel-head, .top-actions, .add-form {
+  display: flex;
+  gap: 16px;
+}
+
+.topbar, .hero, .panel-head {
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.eyebrow, .label, .status, .panel p, .panel li, .panel-head p, td span {
+  color: var(--muted);
+}
+
+.eyebrow, .label {
+  margin: 0 0 6px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+h1, h2, .hero-value { margin: 0; font-weight: 560; }
+h1 { font-size: 40px; letter-spacing: -0.04em; }
+h2 { font-size: 22px; }
+
+.hero {
+  margin-top: 28px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 88%, black);
+  border-radius: 24px;
+}
+
+.hero-value {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: clamp(36px, 6vw, 64px);
+  letter-spacing: -0.05em;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(110px, 1fr));
+  gap: 18px;
+  margin: 0;
+}
+
+.stats dt { color: var(--muted); font-size: 13px; }
+.stats dd { margin: 6px 0 0; font-family: var(--font-geist-mono), monospace; }
+
+.up { color: var(--up); }
+.down { color: var(--down); }
+
+.status, .banner { margin: 16px 0 0; }
+.banner {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #2a2618;
+  color: var(--accent);
+}
+
+.panel {
+  margin-top: 18px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+}
+
+.sync { display: grid; gap: 16px; }
+.sync ol { margin: 12px 0 0; padding-left: 18px; }
+.sync li + li { margin-top: 6px; }
+
+.drop {
+  display: grid;
+  place-items: center;
+  min-height: 92px;
+  border: 1px dashed #6d765f;
+  border-radius: 16px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.drop input { display: none; }
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: var(--accent);
+  color: #1b160c;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button.ghost, button.text {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+button.text { padding: 6px 10px; }
+
+.table-wrap { overflow-x: auto; margin-top: 16px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 13px; }
+td strong, td:not(:first-child) { font-family: var(--font-geist-mono), monospace; }
+td span { display: block; margin-top: 4px; font-family: var(--font-geist-sans), sans-serif; font-size: 13px; }
+
+.empty { margin: 16px 0 0; }
+
+.add-form { margin-top: 16px; flex-wrap: wrap; align-items: end; }
+.add-form label { display: grid; gap: 6px; color: var(--muted); font-size: 13px; }
+.add-form input {
+  width: 140px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #10140f;
+  color: var(--text);
+}
+
+.holding-cards { display: none; }
+
+@media (max-width: 760px) {
+  .topbar, .hero, .panel-head { flex-direction: column; align-items: flex-start; }
+  .stats { width: 100%; grid-template-columns: 1fr; }
+  h1 { font-size: 32px; }
+  .table-wrap { display: none; }
+  .holding-cards { display: grid; gap: 12px; margin-top: 16px; }
+  .holding-card {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .holding-card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .holding-card strong { font-family: var(--font-geist-mono), monospace; }
+  .holding-card span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
+  .holding-card dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+    margin: 12px 0 0;
+  }
+  .holding-card dt { color: var(--muted); font-size: 12px; }
+  .holding-card dd { margin: 3px 0 0; font-family: var(--font-geist-mono), monospace; }
+}
